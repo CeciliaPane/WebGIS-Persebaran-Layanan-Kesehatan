@@ -8,11 +8,12 @@
     : (typeof fasilitasKesehatanData !== 'undefined' ? fasilitasKesehatanData : []);
 
   const typeColors = {
-  Posyandu: '#F59E0B',
-  Apotek: '#0891B2',
-  Bidan: '#EC4899',
-  Puskesmas: '#16A34A',
-  Klinik: '#3B82F6'
+    Posyandu: '#F59E0B',
+    Apotek: '#0891B2',
+    Bidan: '#EC4899',
+    Puskesmas: '#16A34A',
+    Klinik: '#3B82F6',
+    PKD: '#10B981'
   };
 
   const typeIcons = {
@@ -20,7 +21,8 @@
     Apotek: 'fa-pills',
     Bidan: 'fa-user-nurse',
     Puskesmas: 'fa-hospital',
-    Klinik: 'fa-briefcase-medical'
+    Klinik: 'fa-briefcase-medical',
+    PKD: 'fa-house-medical'
   };
 
   const defaultCenter = [-7.73995, 109.62535];

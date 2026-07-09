@@ -185,7 +185,7 @@
 
 .edu-cards-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 22px;
 }
 
@@ -221,6 +221,26 @@
 .edu-card-icon.pink {
   background: rgba(236, 72, 153, 0.12);
   color: #db2777;
+}
+
+.edu-card-icon.emerald {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.edu-card-icon.purple {
+  background: rgba(139, 92, 246, 0.12);
+  color: #7c3aed;
+}
+
+.emerald-badge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.purple-badge {
+  background: rgba(139, 92, 246, 0.12);
+  color: #7c3aed;
 }
 
 .edu-card-badge {

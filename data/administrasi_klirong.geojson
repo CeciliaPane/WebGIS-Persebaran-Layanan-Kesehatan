@@ -1,42 +1,4 @@
 {
   "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {
-        "nama": "Area Kajian Indikatif Klirong",
-        "catatan": "Ganti dengan batas administrasi resmi."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              109.619,
-              -7.7428
-            ],
-            [109.623414,
-              -7.73595
-            ],
-            [
-              109.6312,
-              -7.7428
-            ],
-            [
-              109.6312,
-              -7.7362
-            ],
-            [
-              109.619,
-              -7.7362
-            ],
-            [
-              109.619,
-              -7.7428
-            ]
-          ]
-        ]
-      }
-    }
-  ]
+  "features": []
 }
