@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Layanan Kesehatan Desa Klirong</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="particles-container"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand" aria-label="Beranda">
+      <img src="https://www.old.upnyk.ac.id/asset/images/logo_upn.png" alt="Logo UPN" class="nav-logo" />
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about-section" class="nav-link smooth-scroll">Tentang</a></li>
+      <li><a href="map.html" class="nav-link">Peta</a></li>
+      <li><a href="edukasi.html" class="nav-link">Edukasi</a></li>
+      <li><a href="#data-section" class="nav-link smooth-scroll">Data</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="landing" class="landing-section">
+    <div class="hero-bg">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=1920&q=80" alt="Layanan kesehatan" class="hero-img" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="leaf-deco leaf-1">✚</div>
+      <div class="leaf-deco leaf-2">⚕</div>
+      <div class="leaf-deco leaf-3">❤</div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🌿</span> KKN Bela Negara AA.84.427 <span>🌿</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span>Persebaran Layanan Kesehatan</span>
+        <span class="accent-text">dan Analisis</span>
+        <span class="accent-text">Spasial</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        WebGIS untuk visualisasi persebaran dan analisis jangkauan<br />
+        fasilitas kesehatan di <strong>Desa Klirong, Kecamatan Klirong</strong>
+      </p>
+
+      <p class="hero-tagline">
+        <i class="fas fa-heart-pulse"></i>
+        "Pelayanan kesehatan lebih dekat, terjangkau, dan terpetakan"
+      </p>
+
+      <div class="hero-buttons">
+        <a href="map.html" class="btn btn-primary">
+          <i class="fas fa-map-location-dot"></i> Masuk ke Peta
+        </a>
+        <a href="edukasi.html" class="btn btn-outline">
+          <i class="fas fa-book-open"></i> Edukasi
+        </a>
+        <a href="#about-section" class="btn btn-outline">
+          <i class="fas fa-circle-info"></i> Tentang
+        </a>
+      </div>
+    </div>
+
+    <a href="#about-section" class="scroll-down smooth-scroll" aria-label="Scroll ke bawah">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-inner">
+      <div class="stat-card">
+        <span class="stat-num">5</span>
+        <span class="stat-lbl">Titik Layanan</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">3</span>
+        <span class="stat-lbl">Jenis Fasilitas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">500</span>
+        <span class="stat-lbl">Meter Radius Dasar</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">1</span>
+        <span class="stat-lbl">Desa Kajian</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about-section" class="about-section">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-clipboard-list"></i> Latar Belakang</div>
+      <h2>Mengapa WebGIS Ini <span>Dibuat?</span></h2>
+      <p>Memahami persebaran layanan kesehatan dari sudut pandang spasial.</p>
+    </div>
+
+    <div class="about-grid">
+      <article class="about-card soft-card">
+        <div class="about-icon"><i class="fas fa-hospital-user"></i></div>
+        <p>
+          Fasilitas kesehatan memiliki peran penting dalam mendukung pelayanan dasar masyarakat.
+          Persebaran fasilitas yang dapat dilihat melalui peta membantu pengguna memahami lokasi layanan,
+          jangkauan pelayanan, dan hubungan antar titik fasilitas di Desa Klirong.
+        </p>
+        <p>
+          WebGIS ini dibuat untuk menampilkan lokasi fasilitas kesehatan secara interaktif.
+          Pengguna dapat melihat titik layanan, jenis fasilitas, radius pelayanan, dan informasi dasar
+          dari setiap fasilitas.
+        </p>
+      </article>
+
+      <article class="problem-card">
+        <h3>Fokus Analisis</h3>
+
+        <div class="problem-item">
+          <span class="problem-icon red"><i class="fas fa-location-dot"></i></span>
+          <div>
+            <h4>Persebaran Titik Layanan</h4>
+            <p>Menampilkan lokasi fasilitas kesehatan berdasarkan koordinat hasil pencarian dan pengamatan.</p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <span class="problem-icon orange"><i class="fas fa-circle-nodes"></i></span>
+          <div>
+            <h4>Jangkauan Pelayanan</h4>
+            <p>Radius digunakan untuk melihat cakupan indikatif fasilitas terhadap wilayah sekitar.</p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <span class="problem-icon green"><i class="fas fa-route"></i></span>
+          <div>
+            <h4>Aksesibilitas Dasar</h4>
+            <p>Layer jalan dan sungai dapat digunakan sebagai konteks spasial pendukung.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="section-header">
+      <div class="section-badge green"><i class="fas fa-screwdriver-wrench"></i> Fitur WebGIS</div>
+      <h2>Fitur Utama <span>Aplikasi</span></h2>
+      <p>Ringkas, visual, dan siap dikembangkan untuk penambahan titik berikutnya.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <i class="fas fa-map"></i>
+        <h3>Peta Interaktif</h3>
+        <p>Pengguna dapat memperbesar, menggeser, dan melihat lokasi fasilitas kesehatan.</p>
+      </article>
+      <article class="feature-card">
+        <i class="fas fa-filter"></i>
+        <h3>Filter Fasilitas</h3>
+        <p>Titik layanan dapat disaring berdasarkan jenis, seperti posyandu, apotek, dan bidan.</p>
+      </article>
+      <article class="feature-card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Radius Pelayanan</h3>
+        <p>Setiap titik memiliki radius jangkauan pelayanan yang dapat divisualisasikan.</p>
+      </article>
+      <article class="feature-card">
+        <i class="fas fa-chart-pie"></i>
+        <h3>Dashboard Ringkas</h3>
+        <p>Jumlah fasilitas, kategori, dan ringkasan layanan dihitung otomatis dari data.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="data-section" class="data-section">
+    <div class="section-header">
+      <div class="section-badge"><i class="fas fa-database"></i> Data Awal</div>
+      <h2>Titik Layanan <span>Kesehatan</span></h2>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Fasilitas</th>
+            <th>Jenis</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Posyandu Siwi Peni</td><td>Posyandu</td><td>-7.73802485</td><td>109.62473162</td></tr>
+          <tr><td>2</td><td>Posyandu Lansia RW 02</td><td>Posyandu</td><td>-7.735950</td><td>109.623414</td></tr>
+          <tr><td>3</td><td>Apotek Indra Medika</td><td>Apotek</td><td>-7.741067</td><td>109.629178</td></tr>
+          <tr><td>4</td><td>Bidan Ety Kumorowati, AM.Keb</td><td>Bidan</td><td>-7.740546</td><td>109.625062</td></tr>
+          <tr><td>5</td><td>Apotek Bintang Farma</td><td>Apotek</td><td>-7.739547</td><td>109.622178</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="center-actions">
+      <a href="map.html" class="btn btn-primary">
+        <i class="fas fa-map-location-dot"></i> Lihat Peta
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+    <div class="footer-logo">WebGIS Layanan Kesehatan Desa Klirong</div>
+
+    <p class="footer-tagline">
+      "Pelayanan kesehatan lebih dekat, terjangkau, dan terpetakan"
+    </p>
+
+    <div class="footer-links">
+      <a href="index.html">Beranda</a>
+      <a href="map.html">Peta</a>
+      <a href="edukasi.html">Edukasi</a>
+    </div>
+
+    <p class="footer-author">
+      Cecilia Yuli Santi Br Pane (117230041) Teknik Geomatika
+    </p>
+
+    <p class="footer-copy">
+      © 2026 KKN Bela Negara AA.84.427 (UPN Veteran Yogyakarta)
+    </p>
+  </div>
+</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

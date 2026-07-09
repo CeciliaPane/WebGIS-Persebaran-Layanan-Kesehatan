@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Jl. Sokka Permai Indikatif",
+        "catatan": "Ganti dengan data jalan resmi."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.6217,
+            -7.7409
+          ],
+          [
+            109.6236,
+            -7.7404
+          ],
+          [
+            109.6251,
+            -7.7405
+          ],
+          [
+            109.6274,
+            -7.741
+          ],
+          [
+            109.6293,
+            -7.7411
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Jalan lokal indikatif",
+        "catatan": "Ganti dengan data jalan resmi."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.6247,
+            -7.738
+          ],
+          [
+            109.625,
+            -7.7405
+          ],
+          [
+            109.6254,
+            -7.742
+          ]
+        ]
+      }
+    }
+  ]
+}

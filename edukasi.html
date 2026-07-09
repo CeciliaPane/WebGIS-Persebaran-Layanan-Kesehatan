@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Edukasi Layanan Kesehatan Desa Klirong</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/edukasi.css" />
+</head>
+
+<body class="edu-body">
+
+  <nav class="navbar navbar-edu">
+    <a href="index.html" class="nav-back-btn">
+      <i class="fas fa-arrow-left"></i> Beranda
+    </a>
+
+    <div class="nav-brand">
+      <span>⚕️</span> Edukasi Kesehatan
+    </div>
+
+    <div class="edu-nav-actions">
+      <a href="map.html" class="nav-map-btn">
+        <i class="fas fa-map-location-dot"></i> Buka Peta
+      </a>
+    </div>
+  </nav>
+
+  <section class="edu-hero">
+    <div class="edu-hero-bg">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1920&q=80" alt="Edukasi kesehatan" />
+      <div class="edu-hero-overlay"></div>
+    </div>
+
+    <div class="edu-hero-content">
+      <div class="edu-badge"><i class="fas fa-book-open"></i> Edukasi</div>
+      <h1>Kenali Fasilitas<br /><span>Kesehatan Sekitar</span></h1>
+      <p>Memahami fungsi layanan kesehatan dasar dan pentingnya akses layanan bagi masyarakat desa.</p>
+    </div>
+  </section>
+
+  <main class="edu-content">
+
+    <section class="edu-section">
+      <div class="edu-section-inner">
+        <div class="edu-section-header center-header">
+          <div class="edu-icon-big"><i class="fas fa-hospital"></i></div>
+          <div>
+            <h2>Jenis Layanan Kesehatan</h2>
+            <p class="edu-subtitle">Fasilitas kesehatan yang dipetakan dalam WebGIS</p>
+          </div>
+        </div>
+
+        <div class="edu-cards-row">
+          <article class="edu-card">
+            <div class="edu-card-icon"><i class="fas fa-baby"></i></div>
+            <div class="edu-card-badge green-badge">Posyandu</div>
+            <h3>Pos Pelayanan Terpadu</h3>
+            <p>Posyandu mendukung pemantauan kesehatan balita, ibu hamil, lansia, imunisasi, dan kegiatan kesehatan masyarakat.</p>
+            <ul class="edu-list">
+              <li>Pemantauan pertumbuhan balita</li>
+              <li>Pelayanan ibu dan anak</li>
+              <li>Edukasi gizi masyarakat</li>
+              <li>Kegiatan kesehatan berbasis warga</li>
+            </ul>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-card-icon blue"><i class="fas fa-pills"></i></div>
+            <div class="edu-card-badge blue-badge">Apotek</div>
+            <h3>Pelayanan Kefarmasian</h3>
+            <p>Apotek membantu masyarakat memperoleh obat dan informasi penggunaan obat secara lebih mudah.</p>
+            <ul class="edu-list">
+              <li>Penyediaan obat dan alat kesehatan</li>
+              <li>Informasi penggunaan obat</li>
+              <li>Akses kebutuhan kesehatan dasar</li>
+              <li>Pelayanan dekat permukiman</li>
+            </ul>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-card-icon pink"><i class="fas fa-user-nurse"></i></div>
+            <div class="edu-card-badge pink-badge">Bidan</div>
+            <h3>Praktik Bidan</h3>
+            <p>Bidan berperan dalam pelayanan ibu dan anak, pemeriksaan kehamilan, persalinan, dan kesehatan reproduksi.</p>
+            <ul class="edu-list">
+              <li>Pemeriksaan kehamilan</li>
+              <li>Pelayanan ibu dan anak</li>
+              <li>Konseling kesehatan keluarga</li>
+              <li>Pelayanan kesehatan dasar</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-section bg-light-green">
+      <div class="edu-section-inner">
+        <div class="edu-section-header center-header">
+          <div class="edu-icon-big green-icon"><i class="fas fa-map-location-dot"></i></div>
+          <div>
+            <h2>Peran SIG dalam Layanan Kesehatan</h2>
+            <p class="edu-subtitle">Peta membantu membaca akses dan sebaran fasilitas</p>
+          </div>
+        </div>
+
+        <div class="impact-grid">
+          <article class="impact-card">
+            <div class="impact-icon"><i class="fas fa-location-dot"></i></div>
+            <h3>Pemetaan Lokasi</h3>
+            <p>Lokasi fasilitas kesehatan dapat dilihat langsung berdasarkan titik koordinat.</p>
+          </article>
+          <article class="impact-card">
+            <div class="impact-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Radius Pelayanan</h3>
+            <p>Radius membantu menunjukkan cakupan indikatif dari setiap fasilitas kesehatan.</p>
+          </article>
+          <article class="impact-card">
+            <div class="impact-icon"><i class="fas fa-route"></i></div>
+            <h3>Aksesibilitas</h3>
+            <p>Layer jalan memberi gambaran dasar tentang akses menuju fasilitas kesehatan.</p>
+          </article>
+          <article class="impact-card">
+            <div class="impact-icon"><i class="fas fa-chart-simple"></i></div>
+            <h3>Dasar Evaluasi</h3>
+            <p>Data spasial dapat membantu pemerintah desa membaca kebutuhan pelayanan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-section bg-dark-green">
+      <div class="edu-section-inner">
+        <div class="cta-box">
+          <h3>Siap Menjelajahi Peta?</h3>
+          <p>Lihat langsung persebaran fasilitas kesehatan di Desa Klirong.</p>
+          <a href="map.html" class="btn btn-white">
+            <i class="fas fa-map-location-dot"></i> Buka Peta Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">WebGIS Layanan Kesehatan Desa Klirong</div>
+
+    <p class="footer-tagline">
+      "Pelayanan kesehatan lebih dekat, terjangkau, dan terpetakan"
+    </p>
+
+    <div class="footer-links">
+      <a href="index.html">Beranda</a>
+      <a href="map.html">Peta</a>
+      <a href="edukasi.html">Edukasi</a>
+    </div>
+
+    <p class="footer-author">
+      Cecilia Yuli Santi Br Pane (117230041) Teknik Geomatika
+    </p>
+
+    <p class="footer-copy">
+      © 2026 KKN Bela Negara AA.84.427 (UPN Veteran Yogyakarta)
+    </p>
+  </div>
+</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

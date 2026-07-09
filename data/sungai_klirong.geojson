@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Sungai indikatif",
+        "catatan": "Ganti dengan data sungai resmi."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.62,
+            -7.7365
+          ],
+          [
+            109.6207,
+            -7.7385
+          ],
+          [
+            109.6211,
+            -7.7405
+          ],
+          [
+            109.6215,
+            -7.7423
+          ]
+        ]
+      }
+    }
+  ]
+}

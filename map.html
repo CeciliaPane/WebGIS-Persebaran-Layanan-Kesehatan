@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Peta Layanan Kesehatan Desa Klirong</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/map.css" />
+</head>
+
+<body class="map-body">
+
+  <!-- MAP NAVBAR -->
+  <header class="map-navbar">
+    <a href="index.html" class="map-nav-back">
+      <i class="fas fa-arrow-left"></i> Beranda
+    </a>
+
+    <div class="map-nav-title">
+      Peta Interaktif & Analisis Spasial Layanan Kesehatan
+    </div>
+
+    <div class="map-nav-actions">
+      <a href="edukasi.html" class="map-nav-btn">
+        <i class="fas fa-book-open"></i> Edukasi
+      </a>
+      <a href="index.html#data-section" class="map-nav-btn blue-btn">
+        <i class="fas fa-database"></i> Data
+      </a>
+    </div>
+  </header>
+
+  <div class="map-layout">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar sidebar-tabbed">
+
+      <!-- ICON RAIL -->
+      <nav class="tab-rail" role="tablist" aria-label="Menu panel">
+        <button class="tab-rail-btn active" data-tab="dashboard" title="Dashboard">
+          <i class="fas fa-chart-pie"></i><span>Dashb...</span>
+        </button>
+        <button class="tab-rail-btn" data-tab="peta" title="Peta">
+          <i class="fas fa-map"></i><span>Peta</span>
+        </button>
+        <button class="tab-rail-btn" data-tab="pelayanan" title="Pelayanan">
+          <i class="fas fa-ruler-combined"></i><span>Pelaya...</span>
+        </button>
+        <button class="tab-rail-btn" data-tab="layer" title="Layer">
+          <i class="fas fa-layer-group"></i><span>Layer</span>
+        </button>
+        <button class="tab-rail-btn" data-tab="info" title="Info">
+          <i class="fas fa-info-circle"></i><span>Info</span>
+        </button>
+
+        <button class="tab-rail-btn tab-rail-collapse" id="dashboardPanelToggle" type="button" title="Tutup Dashboard">
+          <i class="fas fa-chevron-left"></i><span>Tutup</span>
+        </button>
+      </nav>
+
+      <div class="tab-panels" id="tabPanels">
+
+        <!-- DASHBOARD -->
+        <section class="tab-panel active" id="tab-dashboard" role="tabpanel">
+          <div class="tp-header">
+            <i class="fas fa-chart-pie tp-header-icon"></i>
+            <h2>Dashboard Analisis</h2>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <strong id="dashFacilityCount">0</strong>
+              <span>Fasilitas</span>
+            </div>
+            <div class="dashboard-card danger">
+              <strong id="dashTypeCount">0</strong>
+              <span>Jenis Layanan</span>
+            </div>
+            <div class="dashboard-card warning">
+              <strong id="dashPriorityCount">0</strong>
+              <span>Area Prioritas</span>
+            </div>
+            <div class="dashboard-card success">
+              <strong id="dashActiveCount">0</strong>
+              <span>Status Aktif</span>
+            </div>
+          </div>
+
+          <div class="tp-divider"></div>
+
+          <div class="analysis-note">
+            <h3><i class="fas fa-triangle-exclamation"></i> Ringkasan Analisis</h3>
+            <p>
+              Dashboard dihitung otomatis dari titik fasilitas kesehatan aktif.
+              Radius pelayanan dapat digunakan untuk melihat cakupan indikatif di sekitar layanan.
+            </p>
+          </div>
+
+          <div class="dash-actions">
+            <button class="quick-btn" data-jump-tab="pelayanan">
+              <i class="fas fa-ruler-combined"></i> Cek Pelayanan
+            </button>
+            <button class="quick-btn" id="btnFitData">
+              <i class="fas fa-location-crosshairs"></i> Lihat Semua
+            </button>
+          </div>
+        </section>
+
+        <!-- PETA -->
+        <section class="tab-panel" id="tab-peta" role="tabpanel">
+          <div class="tp-header">
+            <i class="fas fa-map tp-header-icon"></i>
+            <h2>Kontrol Peta</h2>
+          </div>
+
+          <div class="sidebar-section-inner">
+            <h3><i class="fas fa-magnifying-glass"></i> Cari Fasilitas</h3>
+            <div class="search-wrap">
+              <input id="searchInput" class="search-input" type="text" placeholder="Cari nama fasilitas..." />
+              <button id="searchBtn" class="search-btn" title="Cari">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <ul id="searchResults" class="search-results"></ul>
+          </div>
+
+          <div class="sidebar-section-inner">
+            <h3><i class="fas fa-layer-group"></i> Basemap</h3>
+            <div class="basemap-btns">
+              <button class="basemap-btn active" data-basemap="street">
+                <i class="fas fa-map"></i> Street
+              </button>
+              <button class="basemap-btn" data-basemap="satellite">
+                <i class="fas fa-earth-asia"></i> Satelit
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-section-inner">
+            <h3><i class="fas fa-filter"></i> Filter Layanan</h3>
+            <div id="facilityFilters" class="filter-group"></div>
+          </div>
+        </section>
+
+        <!-- PELAYANAN -->
+        <section class="tab-panel" id="tab-pelayanan" role="tabpanel">
+          <div class="tp-header">
+            <i class="fas fa-ruler-combined tp-header-icon"></i>
+            <h2>Jangkauan Pelayanan</h2>
+          </div>
+
+          <div class="sidebar-section-inner">
+            <h3><i class="fas fa-bullseye"></i> Radius Global</h3>
+            <p class="helper-text">
+              Gunakan slider untuk mengubah radius visual semua fasilitas.
+            </p>
+
+            <div class="range-card">
+              <input id="radiusRange" type="range" min="250" max="1500" step="50" value="500" />
+              <div class="range-value">
+                <span>Radius</span>
+                <strong id="radiusValue">500 m</strong>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input id="toggleRadius" type="checkbox" checked />
+              <span>Tampilkan radius pelayanan</span>
+            </label>
+          </div>
+
+          <div class="sidebar-section-inner">
+            <h3><i class="fas fa-clipboard-check"></i> Interpretasi</h3>
+            <div id="serviceSummary" class="service-summary"></div>
+          </div>
+        </section>
+
+        <!-- LAYER -->
+        <section class="tab-panel" id="tab-layer" role="tabpanel">
+          <div class="tp-header">
+            <i class="fas fa-layer-group tp-header-icon"></i>
+            <h2>Layer Pendukung</h2>
+          </div>
+
+          <div class="sidebar-section-inner">
+            <label class="layer-row">
+              <input id="layerAdmin" type="checkbox" checked />
+              <span><i class="fas fa-draw-polygon"></i> Administrasi Klirong</span>
+            </label>
+            <label class="layer-row">
+              <input id="layerRoad" type="checkbox" checked />
+              <span><i class="fas fa-road"></i> Jalan</span>
+            </label>
+            <label class="layer-row">
+              <input id="layerRiver" type="checkbox" checked />
+              <span><i class="fas fa-water"></i> Sungai</span>
+            </label>
+          </div>
+
+          <div class="analysis-note small">
+            <p>
+              Jika layer belum muncul, pastikan file GeoJSON di folder <code>data</code> berisi data yang valid.
+              File contoh ini aman diganti dengan data asli dari sumber resmi.
+            </p>
+          </div>
+        </section>
+
+        <!-- INFO -->
+        <section class="tab-panel" id="tab-info" role="tabpanel">
+          <div class="tp-header">
+            <i class="fas fa-info-circle tp-header-icon"></i>
+            <h2>Informasi WebGIS</h2>
+          </div>
+
+          <div class="info-box">
+            <h3>WebGIS Layanan Kesehatan Desa Klirong</h3>
+            <p>
+              Aplikasi ini dibuat untuk menampilkan sebaran layanan kesehatan secara interaktif.
+              Data awal terdiri dari posyandu, apotek, dan praktik bidan di sekitar Desa Klirong.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h3>Catatan Data</h3>
+            <p>
+              Analisis radius bersifat indikatif. Untuk hasil penelitian final, gunakan data batas administrasi,
+              jaringan jalan, dan fasilitas kesehatan yang sudah divalidasi.
+            </p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <button id="sidebarOpenBtn" class="sidebar-open-btn" title="Buka Dashboard">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <!-- MAP -->
+    <main class="map-main">
+      <div id="map"></div>
+
+      <div class="map-floating-tools">
+        <button id="btnLocate" class="map-tool-btn" title="Lokasi saya">
+          <i class="fas fa-location-crosshairs"></i>
+        </button>
+        <button id="btnZoomIn" class="map-tool-btn" title="Zoom in">
+          <i class="fas fa-plus"></i>
+        </button>
+        <button id="btnZoomOut" class="map-tool-btn" title="Zoom out">
+          <i class="fas fa-minus"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/fasilitas_kesehatan.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
