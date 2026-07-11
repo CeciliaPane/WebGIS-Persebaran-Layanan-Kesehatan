@@ -120,6 +120,10 @@
   gap: 8px;
 }
 
+.tab-rail {
+    overflow-y:auto;
+}
+
 .tab-rail-btn {
   width: 56px;
   min-height: 54px;
@@ -153,7 +157,8 @@
 }
 
 .tab-rail-collapse {
-  margin-top: auto;
+    margin-top: 10px;
+    flex-shrink: 0;
 }
 
 .tab-panels {
@@ -781,4 +786,18 @@ body.sidebar-is-collapsed .sidebar-open-btn {
     display:flex;
     align-items:center;
     justify-content:center;
+}
+@media (max-width:980px){
+
+    .tab-rail {
+        overflow-y:auto;
+        padding-bottom:20px;
+    }
+
+    .tab-rail-collapse {
+        margin-top:10px;
+        display:flex !important;
+        flex-shrink:0;
+    }
+
 }
