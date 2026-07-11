@@ -13,7 +13,8 @@
     Bidan: '#EC4899',
     Puskesmas: '#16A34A',
     Klinik: '#3B82F6',
-    PKD: '#10B981'
+    PKD: '#10B981',
+    PusatInformasiKesehatan: '#7C3AED'
   };
 
   const typeIcons = {
@@ -22,7 +23,8 @@
     Bidan: 'fa-user-nurse',
     Puskesmas: 'fa-hospital',
     Klinik: 'fa-briefcase-medical',
-    PKD: 'fa-house-medical'
+    PKD: 'fa-house-medical',
+    PusatInformasiKesehatan: 'fa-building'
   };
 
   const defaultCenter = [-7.73995, 109.62535];
@@ -350,20 +352,48 @@
     });
   }
 
-  function createPopup(item, color) {
+function createPopup(item, color) {
+
+    let pengurusHTML = '';
+
+    if (item.pengurus) {
+      pengurusHTML = `
+        <div class="popup-pengurus">
+          <hr>
+          <p><strong>👥 Pengurus Posyandu</strong></p>
+          <p><strong>Ketua:</strong> ${escapeHtml(item.pengurus.ketua)}</p>
+          <p><strong>Bendahara:</strong> ${escapeHtml(item.pengurus.bendahara)}</p>
+          <p><strong>Sekretaris:</strong> ${escapeHtml(item.pengurus.sekretaris)}</p>
+          <p><strong>Anggota:</strong><br>
+          ${item.pengurus?.anggota 
+             ? item.pengurus.anggota.map(nama => escapeHtml(nama)).join('<br>')
+             : '-'}
+          </p>
+        </div>
+      `;
+    }
+
     return `
       <div class="popup-card">
         <div class="popup-badge" style="background:${color}22;color:${color};border-color:${color}55">
           ${escapeHtml(item.type)}
         </div>
+
         <h3>${escapeHtml(item.name)}</h3>
+
         <p><strong>Status:</strong> ${escapeHtml(item.status)}</p>
+
         <p><strong>Alamat:</strong> ${escapeHtml(item.alamat)}</p>
+
         <p><strong>Radius:</strong> ${globalRadius || item.radius || 500} meter</p>
+
         <p>${escapeHtml(item.desc)}</p>
+
+        ${pengurusHTML}
+
       </div>
     `;
-  }
+}
 
   function updateDashboardVisible(visible) {
     setText('dashFacilityCount', visible.length);
@@ -496,3 +526,20 @@
       .replaceAll("'", '&#039;');
   }
 })();
+const dashboard = document.getElementById("dashboard");
+const toggleDashboard = document.getElementById("toggleDashboard");
+
+
+toggleDashboard.addEventListener("click", function(){
+
+    dashboard.classList.toggle("closed");
+
+
+    if(dashboard.classList.contains("closed")){
+        toggleDashboard.innerHTML = "❯";
+    }
+    else{
+        toggleDashboard.innerHTML = "❮";
+    }
+
+});
